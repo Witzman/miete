@@ -1,0 +1,20 @@
+services:
+  fredy:
+    image: ghcr.io/orangecoding/fredy:32.3.1@sha256:a8e1fb6146e78b9c94c1087afada1bc9cf3e797329f1b7a018c79ef52e617c99
+    environment:
+      - NODE_ENV=production
+      - TZ=Europe/Berlin
+    volumes:
+      - fredy-conf:/conf
+      - fredy-db:/db
+    expose:
+      - "9998"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+volumes:
+  fredy-conf:
+  fredy-db:
